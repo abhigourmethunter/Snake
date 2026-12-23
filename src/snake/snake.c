@@ -1,5 +1,5 @@
-#include <stdbool.h> 
-#include <snake.h>
+#include "snake.h"
+#include <raylib.h>
 
 
 void initializeSnake(Snake *s){
@@ -49,7 +49,7 @@ bool isCollinear(Point a, Point b, Point p){
 
 // can be optimized but this is a generalized function for both snake death and food placement
 bool onSnake(Snake *s, Point p){
-    int n = len(s->location.corners);
+    int n = sizeof(s->location.corners)/sizeof(s->location.corners[0]);
     
     if (isCollinear(s->location.head, s->location.corners[0], p)){
         return true;
@@ -74,4 +74,13 @@ bool biteSnake(Snake *s){
     }
 
     return false;
+}
+
+// THIS IS COMPLETELY WRONG FOR NOW BUT WE WILL IMPLEMENT THIS NEXT.
+// I MIGHT HAVE TO DO SOMETHING STUPID LIKE CHECK THE ORIENTATION OF THE LINE TO DECIDE
+// IF THE LENGTH SHOULD BE 1 OR THE WIDTH.
+void drawSnake(Snake *s, int dimMultiplier){
+    // DrawRectangle(s->location.head.x, s->location.head.y, 1, 1, WHITE);
+    
+    // DrawRectangle(s->location.head.x, s->location.head.y, 1, 1, WHITE);
 }

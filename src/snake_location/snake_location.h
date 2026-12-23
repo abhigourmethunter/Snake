@@ -1,7 +1,7 @@
 #ifndef SNAKE_LOC
 #define SNAKE_LOC
 
-#include <point.h>
+#include "../models/point.h"
 
 // -----------------------------
 

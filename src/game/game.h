@@ -1,20 +1,28 @@
 #ifndef GAME
 #define GAME
 
-#include <snake.h>
-#include <wall.h>
-#include <settings.h>
+#include "../snake/snake.h"
+#include "../food/food.h"
+// #include "../wall/wall.h"
+#include "../settings/settings.h"
+
+#define GRID_SIZE 90
+
+extern int DIM_MULTIPLIER;
 
 typedef struct game{
     Snake snake;
-    int Score;
-    Wall *walls;
+    Food food;
+    int score;
+
+    // int numWalls;
+    // Wall *walls;
 
     Settings settings;
 } Game;
 
 
-void initializeGame(Game *game);
+void initializeGame(Game *game, int windowSize);
 void updateGame(Game *game);
 void drawGame(Game *game);
 

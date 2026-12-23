@@ -1,8 +1,9 @@
 #ifndef SNAKE
 #define SNAKE
 
-#include <direction.h>
-#include <snake_location.h>
+#include "../models/direction.h"
+#include "../snake_location/snake_location.h"
+#include <stdbool.h>
 
 // -----------------------------
 
@@ -21,5 +22,6 @@ void setDirection(Snake *s, Direction dir);
 void moveSnake(Snake *s, Direction dir);
 bool collideSnake(Snake *s, Point p);
 bool biteSnake(Snake *s);
+void drawSnake(Snake *s, int dimMultiplier);
 
 #endif

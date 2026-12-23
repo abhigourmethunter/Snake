@@ -1,10 +1,11 @@
-#include <snake_location.h>
-
+#include "snake_location.h"
+#include <stdlib.h>
+#include <stdio.h>
 
 void initializeLocationObject(SnakeLocation *locObj){
     locObj = (SnakeLocation*)malloc(sizeof(SnakeLocation));
-    locObj->capacity = 100;
-    
+    locObj->capacity = 1;
+    locObj->n = 0;
     locObj->corners = (Point*)malloc(sizeof(Point) * locObj->capacity);
     
     // hardcoded initialized start position of snake
@@ -13,7 +14,18 @@ void initializeLocationObject(SnakeLocation *locObj){
 }
 
 void addCorner(SnakeLocation *locObj, Point corner){
+    if( locObj->n >= locObj->capacity ){
+        locObj->capacity*=2;
+        locObj->corners = realloc(locObj->corners, sizeof((*locObj->corners)) * locObj->capacity);
+        
+        if (locObj->corners == NULL) {
+            fprintf(stderr, "Out of memory\n");
+            exit(EXIT_FAILURE);
+        }
+    }
+    
     locObj->corners[locObj->n++] = corner;
+
 }
 
 // private helpers -----
