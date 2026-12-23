@@ -9,8 +9,8 @@ void initializeLocationObject(SnakeLocation *locObj){
     locObj->corners = (Point*)malloc(sizeof(Point) * locObj->capacity);
     
     // hardcoded initialized start position of snake
-    locObj->head = (Point){10,10};
-    locObj->tail = (Point){11,10};
+    locObj->head = (Point){20,10};
+    locObj->tail = (Point){5,10};
 }
 
 void addCorner(SnakeLocation *locObj, Point corner){
