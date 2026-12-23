@@ -6,7 +6,7 @@
 // #include "../wall/wall.h"
 #include "../settings/settings.h"
 
-#define GRID_SIZE 90
+#define GRID_SIZE 45
 
 extern int DIM_MULTIPLIER;
 
