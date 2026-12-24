@@ -4,7 +4,7 @@
 
 void initializeSnake(Snake *s){
     // hardcoded for now
-    s->direction = LEFT;
+    s->direction = RIGHT;
     initializeLocationObject(&s->location);
 }
 void setDirection(Snake* s, Direction dir){
@@ -91,11 +91,9 @@ void drawSnakeSegment(Point p1, Point p2, bool *horizontal, int dimMultiplier){
 
     *horizontal = !(*horizontal);
 }
-// THIS IS COMPLETELY WRONG FOR NOW BUT WE WILL IMPLEMENT THIS NEXT.
-// I MIGHT HAVE TO DO SOMETHING STUPID LIKE CHECK THE ORIENTATION OF THE LINE TO DECIDE
-// IF THE LENGTH SHOULD BE 1 OR THE WIDTH.
+
 void drawSnake(Snake *s, int dimMultiplier){
-    bool horizontal = s->location.head.y == s->location.corners[0].y;
+    bool horizontal = s->direction == RIGHT || s->direction == LEFT;
 
     if(!s->location.n){
         drawSnakeSegment(s->location.head, s->location.tail, &horizontal, dimMultiplier);

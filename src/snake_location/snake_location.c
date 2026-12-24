@@ -3,7 +3,6 @@
 #include <stdio.h>
 
 void initializeLocationObject(SnakeLocation *locObj){
-    locObj = (SnakeLocation*)malloc(sizeof(SnakeLocation));
     locObj->capacity = 1;
     locObj->n = 0;
     locObj->corners = (Point*)malloc(sizeof(Point) * locObj->capacity);
