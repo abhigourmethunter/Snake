@@ -10,6 +10,6 @@ typedef struct food{
 } Food;
 
 void initializeFood(Food *f, int gridSize);
-void drawFood(Food *f, int dimMultiplier);
+void drawFood(Food *f);
 
 #endif

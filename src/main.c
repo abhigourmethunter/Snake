@@ -2,8 +2,9 @@
 #include <time.h>
 #include <raylib.h>
 #include "game/game.h"
+#include "grid/grid.h"
 
-#define WINDOW_SIZE 900
+#define WINDOW_SIZE 1000
 
 
 int main(){
@@ -12,8 +13,10 @@ int main(){
 
     SetTargetFPS(60);
 
+    initializeGrid(WINDOW_SIZE);
+
     Game game;
-    initializeGame(&game, WINDOW_SIZE);
+    initializeGame(&game);
 
     InitWindow(WINDOW_SIZE, WINDOW_SIZE, "Snake");
     

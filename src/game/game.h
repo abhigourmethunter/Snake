@@ -6,9 +6,6 @@
 // #include "../wall/wall.h"
 #include "../settings/settings.h"
 
-#define GRID_SIZE 45
-
-extern int DIM_MULTIPLIER;
 
 typedef struct game{
     Snake snake;
@@ -22,7 +19,7 @@ typedef struct game{
 } Game;
 
 
-void initializeGame(Game *game, int windowSize);
+void initializeGame(Game *game);
 void updateGame(Game *game);
 void drawGame(Game *game);
 

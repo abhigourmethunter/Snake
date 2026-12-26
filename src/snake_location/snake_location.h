@@ -23,6 +23,7 @@ typedef struct snakeLocation{
 
 void initializeLocationObject(SnakeLocation *locObj);
 void addCorner(SnakeLocation *locObj, Point corner);
-void updateSnakeLocation(SnakeLocation *locObj, Point newHead);
+void updateSnakeLocation(SnakeLocation *locObj, Point newHead, int snakeSpeed);
+Point lastCorner(SnakeLocation *locObj);
 
 #endif

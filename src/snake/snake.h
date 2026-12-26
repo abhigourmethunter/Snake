@@ -7,7 +7,7 @@
 
 // -----------------------------
 
-#define SNAKE_THICKNESS 10
+#define SNAKE_SPEED 1
 
 typedef struct snake{
     Direction direction;
@@ -19,9 +19,10 @@ typedef struct snake{
 
 void initializeSnake(Snake *s);
 void setDirection(Snake *s, Direction dir);
-void moveSnake(Snake *s, Direction dir);
+void moveSnake(Snake *s);
 bool collideSnake(Snake *s, Point p);
 bool biteSnake(Snake *s);
-void drawSnake(Snake *s, int dimMultiplier);
+void drawSnake(Snake *s);
+void updateSnake(Snake *s);
 
 #endif
