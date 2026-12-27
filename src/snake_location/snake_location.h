@@ -9,12 +9,12 @@ typedef struct snakeLocation{
     
     Point head;
     Point tail;
-    
-    // capacity of corners array
-    int capacity;
-    // number of corners
-    int n;
-    // all corners in order
+
+    //  -- circular queue of all corners --
+    int capacity;       // capacity of corners curciular queue
+    int n;              // number of corners
+    int f;              // front
+    int b;              // back
     Point *corners;
 
 }SnakeLocation;

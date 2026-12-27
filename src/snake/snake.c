@@ -9,12 +9,32 @@ void initializeSnake(Snake *s){
     initializeLocationObject(&s->location);
 }
 
-void updateSnake(Snake *s){
-    moveSnake(s);
+void setDirection(Snake* s, int keyPressed){
+    bool corner=false;
+
+    switch(keyPressed){
+        case KEY_UP:
+            if(s->direction != DOWN){s->direction = UP; corner = true;}
+        break;
+        case KEY_DOWN:
+            if(s->direction != UP){s->direction = DOWN; corner = true;}
+        break;
+        case KEY_LEFT:
+            if(s->direction != RIGHT){s->direction = LEFT; corner = true;}
+        break;
+        case KEY_RIGHT:
+            if(s->direction != LEFT){s->direction = RIGHT; corner = true;}
+        break;
+        default:
+        break;
+    }
+
+    if(corner)addCorner(&s->location, s->location.head);
 }
 
-void setDirection(Snake* s, Direction dir){
-    s->direction = dir;
+void updateSnake(Snake *s){
+    setDirection(s, GetKeyPressed());
+    moveSnake(s);
 }
 
 void moveSnake(Snake *s){
@@ -101,13 +121,18 @@ void drawSnake(Snake *s){
         return;
     }
 
-    drawSnakeSegment(s->location.tail, s->location.corners[0]);
+    drawSnakeSegment(s->location.tail, s->location.corners[s->location.b]);
 
-    for(int i=0; i<s->location.n-1;++i){
-        if(s->location.corners[i].x >= GRID_SIZE || s->location.corners[i].y >= GRID_SIZE) continue;
-        drawSnakeSegment(s->location.corners[i], s->location.corners[i+1]);
+    for (int i = s->location.b, next; i != s->location.f; i = next) {
+        next = i + 1;
+        if (next == s->location.capacity) next = 0;
+
+        if (s->location.corners[i].x >= GRID_SIZE ||
+            s->location.corners[i].y >= GRID_SIZE) continue;
+
+        drawSnakeSegment(s->location.corners[i], s->location.corners[next]);
     }
 
-    drawSnakeSegment(s->location.corners[(s->location.n)-1], s->location.head);
+    drawSnakeSegment(s->location.corners[s->location.f], s->location.head);
 
 }
