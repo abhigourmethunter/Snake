@@ -25,7 +25,7 @@ int resetQueueAfterRealloc(SnakeLocation *locObj){
         locObj->corners[oldEnd + i + 1] = locObj->corners[i];
     }
 
-    locObj->f += locObj->b + 1;
+    locObj->f += oldEnd + 1;
 
     return 0;
 }
@@ -34,7 +34,6 @@ void addCorner(SnakeLocation *locObj, Point corner){
     if( locObj->n >= locObj->capacity ){
         locObj->capacity*=2;
         locObj->corners = realloc(locObj->corners, sizeof(*(locObj->corners)) * locObj->capacity);
-
         
         if (locObj->corners == NULL) {
             fprintf(stderr, "Out of memory\n");

@@ -127,8 +127,10 @@ void drawSnake(Snake *s){
         next = i + 1;
         if (next == s->location.capacity) next = 0;
 
-        if (s->location.corners[i].x >= GRID_SIZE ||
-            s->location.corners[i].y >= GRID_SIZE) continue;
+        if ( (s->location.corners[i].x >= GRID_SIZE ) ||
+             (s->location.corners[i].y >= GRID_SIZE ) ||
+             (s->location.corners[i].y < 0          ) ||
+             (s->location.corners[i].x < 0          )   ) continue;
 
         drawSnakeSegment(s->location.corners[i], s->location.corners[next]);
     }
